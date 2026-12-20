@@ -54,6 +54,8 @@ dsh plugin --profile desktop add github:Hyper-pp/dsh-session-preset-switch
 
 装好后重启 DSH（或让 HMR 生效）。插件是 bundle 形式，入口由 `cordis.patch.yml` 自动注入，无需手工改配置。
 
+> **如果之前装过本地开发版**（包名 `@dsh-local/session-preset-switch`）：先在插件管理里停用/移除旧的本地 bundle，再安装本仓库版本，避免两个同名功能插件同时注册插槽。
+
 ### 从本地目录安装（开发）
 
 ```bash
