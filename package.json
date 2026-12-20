@@ -1,0 +1,58 @@
+{
+  "name": "dsh-session-preset-switch",
+  "version": "1.0.0",
+  "description": "DeepSeek Harness 会话模式（agent preset）切换器：在会话列表或对话顶栏一键切换任意会话的模式，含已跑过回合的旧会话 / Switch any DSH session to another agent preset from the sidebar or conversation header.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "docs/icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "agent-preset",
+    "session",
+    "mode-switch"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Hyper-pp/dsh-session-preset-switch.git"
+  },
+  "homepage": "https://github.com/Hyper-pp/dsh-session-preset-switch#readme",
+  "bugs": {
+    "url": "https://github.com/Hyper-pp/dsh-session-preset-switch/issues"
+  },
+  "engines": {
+    "node": ">=22.15.0",
+    "dsh": "^0.3.0-rc.3"
+  },
+  "scripts": {
+    "test": "node test/smoke.test.mjs",
+    "check": "node --check index.js && node --check client.js"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-workspace",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-session"
+      ]
+    }
+  }
+}
