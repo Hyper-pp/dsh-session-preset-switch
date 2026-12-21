@@ -1,6 +1,6 @@
 # dsh-session-preset-switch 🔀
 
-**DeepSeek Harness（DSH）会话模式切换器**：在会话列表或对话顶栏直接点选，把**任意会话**切换到另一个 agent 预设（模式）。
+**DeepSeek Harness（DSH）会话模式切换器**：在对话顶栏或会话右键菜单直接点选，把**任意会话**切换到另一个 agent 预设（模式）。
 
 DSH 原生只允许“从未跑过回合”的会话改模式；只要聊过一轮，顶栏的模式徽章就是只读的，官方 `agentPresets.select` 会报 `agent-preset/locked`。这个插件补上了缺失的那一步：仍然写官方认可的 `agent-preset/selected` 事件，所以恢复会话、继续聊天、新建回合都会按新模式走。
 
@@ -11,7 +11,6 @@ English summary at the bottom.
 | 入口 | 位置 | 说明 |
 | --- | --- | --- |
 | 顶栏模式徽章 | 对话头部右侧 | 点“标准模式 / PTC 模式 ▾”弹出模式列表，选中即切换 |
-| 会话行按钮 | 左侧会话列表，悬停时出现 | 点 **⇄** 打开切换面板 |
 | 右键菜单 | 会话行右键 → “切换模式…” | 不离开列表即可切换 |
 | HTTP 接口 | `/session-preset/*` | 给脚本批量切换用，见下文 |
 
@@ -64,7 +63,7 @@ dsh plugin --profile desktop add file:C:/path/to/dsh-session-preset-switch
 
 ## 使用
 
-1. 在左侧会话列表悬停任意会话，点 **⇄**；或右键 → **切换模式…**；
+1. 在左侧会话列表右键任意会话 → **切换模式…**；
 2. 也可以直接点开某个会话，点顶栏右侧的模式徽章；
 3. 在弹窗里选目标模式，看到“已切换到…”即可。下一条消息会用新模式。
 
@@ -110,7 +109,7 @@ Invoke-RestMethod -Method Post -Uri 'http://127.0.0.1:4101/session-preset/switch
 ```
 .
 ├─ index.js            # Host：HTTP 路由、活/冷会话切换、投影缓存同步
-├─ client.js           # Client：顶栏徽章、会话行 ⇄、右键菜单、切换面板
+├─ client.js           # Client：顶栏徽章、右键菜单、切换面板
 ├─ cordis.patch.yml    # bundle 入口声明
 ├─ package.json
 ├─ docs/icon.svg
@@ -124,7 +123,7 @@ npm test          # 静态 smoke test
 npm run check     # node --check index.js client.js
 ```
 
-本插件在 DSH Desktop `0.3.0-rc.4`、Windows 上实测：顶栏徽章、会话行 ⇄、右键菜单三个入口均可用；冷会话和活会话均能切换，侧栏徽章同步更新。
+本插件在 DSH Desktop `0.3.0-rc.4`、Windows 上实测：顶栏徽章、右键菜单两个入口均可用；冷会话和活会话均能切换，侧栏徽章同步更新。
 
 ## License
 
@@ -136,7 +135,7 @@ MIT
 
 **dsh-session-preset-switch** is a DeepSeek Harness plugin that lets you switch **any** session to another agent preset from the sidebar or the conversation header. DSH's native selector locks a session once its first turn starts (`agent-preset/locked`); this plugin writes the same official `agent-preset/selected` event through the supported service paths, so resumed sessions and new turns use the new preset.
 
-- Entry points: header badge, hover **⇄** action, right-click menu.
+- Entry points: header badge, right-click menu.
 - Live idle sessions: `agentPresets.recompose` + append event.
 - Cold sessions: `sessionData.open({ mode: 'write' })` + append + flush.
 - Also syncs `sessionProjectionCache`, so the sidebar badge updates immediately.

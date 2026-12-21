@@ -2,7 +2,7 @@
  * 会话模式切换（Client 半）。
  *
  * 入口有两个：
- *   - 会话行悬停时的动作条按钮（sidebar.workspaces.session.row.action）；
+ *   - 顶栏模式徽章（conversation.session.header.actions）；
  *   - 会话右键菜单里的“切换模式…”（sidebar.workspaces.session.menu.item）。
  * 点开后弹出模式列表，选中即调用 Host 的 /session-preset/switch。
  */
@@ -237,24 +237,6 @@ window.__ModuleLoader__.load({
         })
     }
 
-    function RowActionButton(props) {
-      return React.createElement(
-        'button',
-        {
-          type: 'button',
-          className: 'dsh-sps-trigger',
-          title: '切换模式',
-          'aria-label': '切换模式',
-          onClick: event => {
-            event.preventDefault()
-            event.stopPropagation()
-            openPicker(props.ctx, props.sessionId, props.displayTitle)
-          },
-        },
-        '⇄',
-      )
-    }
-
     function MenuItem(props) {
       const [, setMenuOpen] = props.useMenuOpenState()
       return React.createElement(
@@ -327,23 +309,11 @@ window.__ModuleLoader__.load({
         body: JSON.stringify({
           module: 'dsh-session-preset-switch',
           slots: [
-            'sidebar.workspaces.session.row.action',
             'sidebar.workspaces.session.menu.item',
             'conversation.session.header.actions',
           ],
         }),
       }).catch(() => {})
-
-      ctx.slots.inject('sidebar.workspaces.session.row.action', () =>
-        ctx.slots.register(
-          {
-            name: 'sidebar.workspaces.session.row.action',
-            id: 'session-preset-switch-row-action',
-            order: 550,
-          },
-          props => React.createElement(RowActionButton, { ...props, ctx }),
-        ),
-      )
 
       ctx.slots.inject('sidebar.workspaces.session.menu.item', () =>
         ctx.slots.register(

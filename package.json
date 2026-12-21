@@ -1,6 +1,6 @@
 {
   "name": "dsh-session-preset-switch",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "DeepSeek Harness 会话模式（agent preset）切换器：在会话列表或对话顶栏一键切换任意会话的模式，含已跑过回合的旧会话 / Switch any DSH session to another agent preset from the sidebar or conversation header.",
   "license": "MIT",
   "type": "module",
