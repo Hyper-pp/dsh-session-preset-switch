@@ -100,7 +100,7 @@ Invoke-RestMethod -Method Post -Uri 'http://127.0.0.1:4101/session-preset/switch
 
 ## 兼容性
 
-- DSH `^0.3.0-rc.3`（当前桌面版 `0.3.0-rc.4` 已验证）；
+- DSH `>=0.3.0-rc.3`（`0.3.0-rc.4` 历史实测；`0.4.0-rc.1` 已验证可加载并列出预设）；
 - 纯 ESM，无第三方运行时依赖；Host 侧只用 DSH 注入的 `webServer`、`sessionData`、`agents`、`agentPresets` 服务；
 - Client 侧使用 DSH 的 slot 机制，不修改 DSH 安装目录。
 
@@ -123,7 +123,7 @@ npm test          # 静态 smoke test
 npm run check     # node --check index.js client.js
 ```
 
-本插件在 DSH Desktop `0.3.0-rc.4`、Windows 上实测：顶栏徽章、右键菜单两个入口均可用；冷会话和活会话均能切换，侧栏徽章同步更新。
+本插件在 DSH Desktop `0.3.0-rc.4`、Windows 上实测：顶栏徽章、右键菜单两个入口均可用；冷会话和活会话均能切换，侧栏徽章同步更新。2026-12-29 在 `0.4.0-rc.1` 上已确认放宽 `engines.dsh` 后可加载，状态/预设列表接口返回 200，客户端已注册两个入口插槽。
 
 ## License
 
@@ -140,7 +140,7 @@ MIT
 - Cold sessions: `sessionData.open({ mode: 'write' })` + append + flush.
 - Also syncs `sessionProjectionCache`, so the sidebar badge updates immediately.
 - Takes effect on the **next turn**; running sessions return HTTP 409 `session-busy`.
-- Tested with DSH Desktop `0.3.0-rc.4` on Windows.
+- Tested with DSH Desktop `0.3.0-rc.4` on Windows; verified loading and preset listing on `0.4.0-rc.1` after widening `engines.dsh`.
 
 Install from the plugin market with `github:Hyper-pp/dsh-session-preset-switch`, or:
 
